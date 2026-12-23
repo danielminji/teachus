@@ -29,7 +29,7 @@ await go(owner?'login':'register')
 if(!owner)await p.fill('[name=name]','Aina')
 await p.fill('[name=email]',owner?'owner@example.test':'teacher@example.test')
 await p.fill('[name=password]',env.GK_PASSWORD)
-await click('form button')
+await click('form button.btn')
 if(owner){await p.waitForSelector('.ga-metrics');await click('[data-i=packs]');await p.waitForSelector('.ga-results table');break}
 await p.waitForURL('**/#library')
 await go('catalog');await p.fill('[name=q]','pecahan');await p.waitForSelector('.pack')

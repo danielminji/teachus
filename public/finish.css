@@ -1,0 +1,188 @@
+/* Page hierarchy and responsive navigation */
+.bar .nav a{padding:10px 12px;font-size:.94rem}
+.bar .nav a.active{background:#daf5e6}
+@media(min-width:936px) and (max-width:1120px){
+ .bar .nav a{padding:9px 7px;font-size:.85rem}
+ .bar .wrap{gap:5px;width:96%}
+ .bar .btn{padding:11px}
+ .bar .logo{font-size:1.14rem}
+}
+.bar .wrap>.row{flex-wrap:nowrap}
+footer{margin-top:26px;padding-block:29px}
+footer .stack{gap:12px}
+footer .row a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:4px}
+.hero h1{font-size:clamp(34px,4.12vw,59px)}
+.hero h1 span:after{transform-origin:left center}
+.hero .btn,.bar .btn{white-space:nowrap}
+.hero img,.auth img{aspect-ratio:1.44;object-fit:contain}
+.challengeAd{background:linear-gradient(112deg,#124f43,#096b4f);color:white;padding:18px 34px;overflow:hidden;gap:20px}
+.challengeAd>.row{flex:1;gap:26px;flex-wrap:nowrap}
+.challengeAd img{width:165px;transform:rotate(-5deg)}
+.challengeAd p{color:#dcf7e6;max-width:510px}
+.challengeAd .kicker{color:#ffda7a}
+.challengeAd .btn{background:#ffdb73;color:#214133;box-shadow:0 4px #dfa942}
+.challengeAd .btn:hover{background:#ffe49a}
+[data-route=home] main>.block:last-child{padding:26px;background:white;border-radius:22px;border:1px solid var(--line)}
+.block>.chips{padding-bottom:8px}
+.catalogTitle{margin:2px 0 5px}
+#filters .filters{grid-template-columns:1fr 2fr 1.26fr auto}
+#filters .filters select{max-width:100%!important}
+#filters #advanced{grid-template-columns:repeat(4,minmax(0,1fr))}
+#filters #advanced[hidden]{display:none}
+#filters .btn{padding-inline:17px}
+#results>[data-act=more]{justify-self:center}
+.pagehead{position:relative;isolation:isolate;overflow:hidden}
+.pagehead:after{content:'';position:absolute;width:330px;aspect-ratio:1;right:-85px;bottom:-241px;border-radius:50%;background:#fff4;box-shadow:0 0 0 35px #fff3,0 0 0 70px #fff2;z-index:-1}
+.pagehead p{max-width:700px;line-height:1.6}
+.highlights{margin-top:16px;gap:16px 26px}
+.highlights span{display:inline-flex;align-items:center;gap:8px;font-weight:850;color:#096348}
+.arcade .inside{gap:7px}
+.arcade h2{font-size:1.5rem}
+.arcade .inside .textlink{justify-content:start}
+.arcade .inside small{font-size:.91rem}
+.arcade .pack:hover .textlink svg{transform:translateX(4px)}
+.shelf .chips{padding-bottom:9px}
+.shelf .chips .btn{padding:10px 16px;font-size:.95rem}
+.continue{padding:18px 22px;background:#fff4d6;border-radius:18px;overflow-wrap:anywhere}
+.continue small{color:#805215}
+.shelf .lessonRow{padding:12px 18px;gap:12px}
+.lessonRow>.row:first-child{flex:1;flex-wrap:nowrap;gap:17px;overflow-wrap:anywhere}
+.lessonRow .art{width:96px;height:68px;flex:none;border-radius:13px}
+.lessonRow .art svg{width:94px;height:62px}
+.lessonRow b{font-size:1.09rem}
+.account .stack{align-content:start}
+.account h2{font-size:1.38rem}
+.account .stack p,.auth p,.plan p,details p,.ga-title p,.ga-main>p{font-weight:650;line-height:1.65;color:var(--muted)}
+.auth .stack{gap:14px}
+.auth form{margin-block:6px}
+.plan:before{display:none}
+.plan svg{color:var(--v)}
+.plan a.btn:not(.light) svg{color:white}
+.plan .btn{font-size:.92rem}
+#support .btn{justify-self:start}
+[data-route=help] main>.stack>.pagehead{grid-column:1/-1}
+details summary::marker{color:var(--v)}
+details[open] summary{color:#06845d}
+.sheet .row{justify-content:space-between}
+[data-route=terms] article{gap:12px}
+[data-route=terms] article h2{margin-top:15px;font-size:1.3rem}
+[data-route=terms] article a{justify-self:start}
+[data-route=terms] h1{line-height:1.18}
+.gk-admin .ga-heading h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.04em;line-height:1.25;font-weight:960}
+.gk-admin .ga-heading small{letter-spacing:.08em;text-transform:uppercase}
+.gk-admin nav{background:#fff;padding:7px;border:1px solid var(--line);border-radius:17px;gap:2px;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin;position:relative}
+.gk-admin nav button{display:flex;align-items:center;gap:6px;padding:11px 12px;flex:none;background:transparent;color:#385b50;font-size:.92rem}
+.gk-admin nav button:hover{background:var(--pale)}
+.gk-admin nav button[aria-pressed=true]{background:var(--v);color:white}
+.gk-admin .ga-main h2{font-size:1.35rem}
+.ga-work{background:#e0f4e5;border-radius:20px;padding:21px 24px}
+.ga-work>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.ga-work a{display:flex;align-items:center;gap:12px;flex:1 1 230px;background:#fff;color:#155446;border-radius:13px;padding:12px 16px;font-size:.94rem}
+.ga-work a:hover{box-shadow:0 4px 12px #17433114}
+.ga-work a b{background:var(--pale);padding:4px 11px;border-radius:9px;font-size:1.1rem}
+.ga-work a svg{margin-left:auto}
+.ga-title p{margin-top:4px}
+.ga-metrics>div{font-size:.94rem;color:#406358}
+.ga-metrics>div:nth-child(2n) svg{color:#3876ad}
+.ga-metrics>div:nth-child(3) svg{color:#bc730f}
+.ga-scroll .ga-empty{display:flex;align-items:center;justify-content:center;gap:12px}
+.ga-main button[data-op=new]{color:white;background:var(--v)}
+.ga-main :is([data-op=archived],[data-op=refund],[data-op^=remove]){color:#963c36;background:#fff0eb}
+.ga-main button{min-height:38px}
+.ga-main td button{font-size:.84rem;padding:8px 11px}
+.ga-results td:first-child{font-weight:850}
+.ga-main>p{font-size:.9rem}
+.ga-heading button{display:flex;gap:8px;align-items:center}
+.ga-scroll th{font-weight:900}
+.ga-scroll td{vertical-align:middle}
+.ga-main .ga-scroll{overscroll-behavior-inline:contain}
+.duel input,.duel select{width:100%}
+.duel small{line-height:1.5}
+.duel #playerQuestions{white-space:normal}
+.arenaBody .award{isolation:isolate;position:relative;overflow:hidden}
+.feedback strong{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.feedback strong.hit{color:#006a49}
+.feedback strong.miss{color:#784806}
+.celebrate{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.celebrate i{position:absolute;top:-18px;left:var(--x);background:#f6bb36;border-radius:3px;width:8px;height:15px}
+.celebrate i:nth-child(2n){background:#20be8f}
+.celebrate i:nth-child(3n){background:#fc7f6a}
+.celebrate i:nth-child(5n){background:#70bcf5}
+.gkstage .gkprogress{flex:none}
+.toolspace .reveal{font-variant-numeric:tabular-nums}
+.toolspace #history b:first-child{background:#09634a;color:white}
+/* Branded boot state, content placeholders and in-place feedback */
+.loading{width:min(100%,1080px);display:grid;gap:22px;margin:0 auto;padding:clamp(35px,8vh,94px) 12px;justify-items:center}
+.boot .loading{padding-top:18vh}
+.loadmark{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.14rem}
+.loadmark img{width:42px}
+.ghost{width:100%;padding:24px;background:white;border-radius:22px;display:grid;gap:16px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.ghost i{display:block;border-radius:15px;background:#e7f3e9;height:18px;width:58%}
+.ghost i:nth-child(2){width:100%;height:clamp(100px,19vh,200px)}
+.ghost i:last-child{width:37%}
+.ghost:after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,transparent 28%,#ffffffba 49%,transparent 71%);transform:translateX(-100%)}
+button[aria-busy=true]{opacity:.84;cursor:progress}
+button[aria-busy=true]:after{content:'';display:inline-block;margin-inline-start:6px;width:.85em;height:.85em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:middle}
+@media(max-width:1050px){.challengeAd img{width:128px}.hero h1{font-size:4.25vw}.ga-metrics{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+@media(max-width:935px){.hero h1{font-size:4.85vw}.challengeAd img{display:none}.hero .btn{padding:13px 10px}.bar.open .nav{gap:6px}.bar .nav a{padding:12px}.ga-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(25px,8vw,45px)}
+ .hero p{padding-inline:5px}
+ .hero .btn{font-size:.82rem}
+ .challengeAd{padding:23px;gap:16px}
+ .challengeAd>.row{flex-basis:100%}
+ .challengeAd .btn{font-size:.91rem}
+ #filters .filters,#filters #advanced{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #filters .btn{font-size:.87rem;padding:11px 8px}
+ .pagehead{padding:20px}
+ .highlights{gap:10px 14px;font-size:.88rem}
+ .highlights svg{width:16px}
+ .arcade h2{font-size:1.18rem}
+ .arcade .inside small{font-size:.83rem}
+ .arcade .inside .textlink{font-size:.85rem;gap:5px}
+ .shelf .lessonRow>.row:first-child{flex-basis:100%;gap:11px}
+ .shelf .lessonRow>.row:last-child{width:100%;justify-content:end}
+ .lessonRow .art{width:70px;height:55px}
+ .lessonRow .art svg{width:68px;height:52px}
+ .ga-heading{gap:12px}.ga-heading button{font-size:.88rem}
+ .ga-work{padding:16px}
+ .ga-work a{padding:10px 12px}
+ .gk-admin,.ga-main{gap:15px}
+ .ga-scroll th,.ga-scroll td{padding:10px}
+ .ga-scroll table{min-width:530px}
+ .ga-scroll:has(.ga-empty) table{display:none}
+ .ga-main .ga-line input{flex:1 1 100%;width:100%}
+ .ga-metrics>div{font-size:.87rem}
+ .ga-metrics strong{font-size:1.23rem}
+ .toolhead .btn{white-space:nowrap}
+}
+@media(max-width:390px){.hero .btn{font-size:.76rem;gap:4px;padding:11px 7px}.hero .row{gap:6px}.hero .btn svg{width:17px}.ga-heading h1{font-size:26px}.arcade .inside .textlink{white-space:normal}}
+/* Use short entrances only when a view or result changes. */
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes drift{0%{opacity:0;transform:translate(10px,16px) rotate(-3deg) scale(.94)}70%{transform:translateY(-4px) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes underline{from{transform:scaleX(0) rotate(-2deg)}to{transform:scaleX(1) rotate(-2deg)}}
+@keyframes pop{from{opacity:.3;transform:scale(.84)}65%{transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(550px) rotate(420deg);opacity:0}}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes busy{to{transform:rotate(360deg)}}
+@keyframes shakeDice{0%{transform:rotate(-15deg) scale(.83)}60%{transform:rotate(9deg) scale(1.04)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .ghost:after{animation:sheen 1.45s infinite}
+ .loadmark img{animation:pop .45s ease-out}
+ button[aria-busy=true]:after{animation:busy .8s linear infinite}
+ .hero img{animation:drift .64s ease-out both}
+ .hero h1 span:after{animation:underline .52s .17s ease-out backwards}
+ .hero .herocopy,.block,.challengeAd,.bar.open .nav,.ga-main,.arenaBody>.round,.duel,.award,.toolspace #stage,.gkcard,.sheet,.gkstage .gkresponse:not(:empty),#advanced:not([hidden]),dialog[open],details[open]>p,#toast:not(:empty):not([hidden]){animation:arrive .24s ease-out backwards}
+ #shell:not(.project) main.page>:not(.loading,.gk-admin){animation:arrive .22s ease-out backwards}
+ :is(.arcade,.toolbox) .pack{animation:arrive .32s ease-out backwards}
+ :is(.arcade,.toolbox) .pack:nth-child(2){animation-delay:45ms}
+ :is(.arcade,.toolbox) .pack:nth-child(3){animation-delay:90ms}
+ :is(.arcade,.toolbox) .pack:nth-child(4){animation-delay:135ms}
+ .award>.spot,.feedback strong,.icon.liked svg,#history b:first-child,.tool-stars #total{animation:pop .32s ease-out}
+ .celebrate i{animation:fall 1.55s calc(var(--n)*.04s) ease-in forwards}
+ .die{animation:shakeDice .38s ease-in-out}
+ .nav a,.btn,.icon,.ga-work a,.gk-admin button,.answer,.arcade .textlink svg{transition:transform .18s,background-color .18s,box-shadow .18s,color .18s}
+ .btn:active,.icon:active,.gk-admin button:active{transform:scale(.97)}
+ .ga-work a:hover{transform:translateY(-2px)}
+}
+@media print{.celebrate,.loading{display:none!important}}

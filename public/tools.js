@@ -1,5 +1,6 @@
 import {link,ic,e} from './ui.js'
 
+import {picture} from './illustrations.js'
 const items=[
  ['wheel','RefreshCw','Roda giliran','Pilih nombor murid tanpa ulangan.'],
  ['groups','Users','Pembahagi kumpulan','Agihkan nombor secara rawak dan seimbang.'],
@@ -8,7 +9,7 @@ const items=[
  ['board','Pencil','Papan putih','Lakar, undur dan simpan gambar.'],
  ['dice','Dices','Dadu digital','Baling sehingga tiga dadu bersama-sama.'],
  ['flash','BookOpen','Kad imbas','Bina kad sendiri untuk ulang kaji.'],
- ['buzz','Volume2','Buzzer kumpulan','Siapa tekan dahulu? Gunakan kekunci 1 hingga 6.'],
+ ['buzz','Volume2','Loceng kumpulan','Tekan kekunci 1 hingga 6 untuk merebut giliran menjawab.'],
  ['traffic','Flag','Lampu isyarat','Tukar antara dengar, bincang dan mula.'],
  ['stars','Star','Ganjaran bintang','Capai sasaran kelas bersama-sama.'],
  ['break','Sun','Rehat minda','Segarkan tumpuan dengan aktiviti ringkas.'],
@@ -20,8 +21,12 @@ function shuffle(a){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
+export function tiles(quick=false){
+ const list=quick?[items[0],items[3],items[1],items[2]]:items
+ return `<div class="grid toolbox ${quick?'quick':''}">${list.map(([id,ico,title,text],i)=>link('tool/'+id,`<div class="cover color${i%6}">${picture(id,ico,i)}</div><div class="inside"><h3>${title} ${ic('ArrowUpRight',18)}</h3>${quick?'':'<small>'+text+'</small>'}</div>`,'pack')).join('')}</div>`
+}
 export function tools(){
- return '<section class="stack"><span class="kicker">Satu skrin untuk semua</span><h1 class="title">Alat kelas</h1><p>Terus guna tanpa akaun. Gunakan nombor murid sahaja. Data sesi hilang apabila keluar.</p><div class="grid">'+items.map(([id,ico,title,text],i)=>link('tool/'+id,'<div class="row spread"><span style="border-radius:16px;display:grid;place-items:center;background:'+cols[i%6]+'13;width:58px;height:58px">'+ic(ico,30)+'</span>'+ic('ArrowUpRight')+'</div><strong>'+title+'</strong><small>'+text+'</small>','tile')).join('')+'</div></section>'
+ return `<section class="stack"><div class="pagehead"><span class="kicker">${ic('Shapes')} Percuma · Tanpa akaun</span><h1 class="title">Alat kelas</h1><p>Pilih alat untuk memulakan sesi. Gunakan nombor murid bagi menjaga privasi. Maklumat sesi tidak disimpan selepas anda keluar.</p></div>${tiles()}</section>`
 }
 export function launch(main,id,exit){
  const item=items.find(p=>p[0]===id)
@@ -30,9 +35,9 @@ export function launch(main,id,exit){
  const b=(key,name,light=false)=>'<button type="button" class="btn'+(light?' light':'')+'" data-key="'+key+'">'+name+'</button>'
  const num=(name,label,n,min,max)=>'<label>'+label+'<input style="width:7em" id="'+name+'" type="number" min="'+min+'" max="'+max+'" value="'+n+'"></label>'
  const read=name=>{const el=$('#'+name);return + (el.value=Math.max(+el.min,Math.min(+el.max,Math.round(+el.value||0))))}
- main.className='toolspace'
+ main.className='toolspace tool-'+id
  main.style.gridTemplateColumns='minmax(0,1fr)'
- main.innerHTML='<div class="row">'+b('exit',ic('ArrowLeft')+' Kembali',true)+'<h2>'+item[2]+'</h2>'+(main.requestFullscreen?b('full',ic('Maximize')+' Skrin penuh',true):'')+'</div><p>'+item[3]+'</p><div class="row" id="controls"></div><div class="stack" id="stage" style="max-width:1120px;width:100%;margin:auto"></div><div id="actions" class="row"></div>'
+ main.innerHTML='<div class="toolhead">'+b('exit',ic('ArrowLeft')+' Kembali',true)+'<h2>'+item[2]+'</h2>'+(main.requestFullscreen?b('full',ic('Maximize')+'<span>Skrin penuh</span>',true):'')+'</div><p>'+item[3]+'</p><div class="row" id="controls"></div><div class="stack" id="stage" style="max-width:1120px;width:100%;margin:auto"></div><div id="actions" class="row"></div>'
  const stage=$('#stage'),controls=$('#controls'),actions=$('#actions')
  let tick,timeout,sound
  const end=()=>{if(document.fullscreenElement===main)document.exitFullscreen().catch(()=>{})}
@@ -48,39 +53,48 @@ export function launch(main,id,exit){
   tone.connect(gain).connect(sound.destination);tone.start();tone.stop(sound.currentTime+.36)
  }
  main.onclick=ev=>commands[ev.target.closest('button')?.dataset.key]?.()
- const key=ev=>{if(id==='buzz'&&!ev.repeat&&!ev.ctrlKey&&!ev.altKey&&ev.target.tagName!=='INPUT'&&/^[1-6]$/.test(ev.key))commands[ev.key]?.()}
+ const key=ev=>{if(id==='wheel'&&ev.code==='Space'&&!ev.repeat&&!ev.target.closest('button,input')){ev.preventDefault();commands.spin()}if(id==='buzz'&&!ev.repeat&&!ev.ctrlKey&&!ev.altKey&&ev.target.tagName!=='INPUT'&&/^[1-6]$/.test(ev.key))commands[ev.key]?.()}
  document.addEventListener('keydown',key)
  if(id==='wheel'){
-  controls.innerHTML=num('count','Bilangan murid',30,1,60)+b('reset','Tetap semula',true)
-  actions.innerHTML=b('spin','Putar roda')
-  let bag=[],angle=0
+  stage.innerHTML=`<div class="spinLayout"><div class="disc"><div id="wheel"></div><i class="pointer"></i><span class="hub">${ic('Star',35)}</span></div>
+   <div class="paper spinBox"><div id="setup" class="row">${num('count','Bilangan murid',30,1,60)}${b('reset',ic('RotateCcw',17)+' Tetap semula',true)}</div>
+   <div class="reveal" aria-live="polite"><strong>Giliran murid</strong><output>?</output><span id="left"></span></div>
+   ${b('spin',ic('RefreshCw')+' Putar roda')}<div class="row spread"><small>Sudah dipilih</small>${b('undo',ic('Undo2',16)+' Undur',true)}</div><div id="history"></div></div></div>`
+  const spin=$('[data-key=spin]'),undo=$('[data-key=undo]'),wheel=$('#wheel'),count=$('#count')
+  let bag,history,n,angle
+  function update(){
+   spin.disabled=false;undo.disabled=!history.length
+   $('output').textContent=history.at(-1)||'?'
+   $('#left').textContent=bag.length?bag.length+' daripada '+n+' murid belum dipilih':'Semua telah dipilih'
+   spin.innerHTML=ic('RefreshCw')+(bag.length?' Putar roda':' Pusingan baharu')
+   $('#history').innerHTML=history.length?[...history].reverse().map(x=>'<b>'+x+'</b>').join(''):'Belum ada giliran'
+   wheel.querySelectorAll('g').forEach((el,i)=>el.style.opacity=history.includes(i+1)&&history.at(-1)!==i+1?'.36':'1')
+  }
   commands.reset=()=>{
    clearTimeout(timeout)
-   const n=read('count');bag=shuffle(arr(n));angle=0
-   const size=Math.min(13,365/n)
-   stage.innerHTML='<div class="row"><div style="position:relative;width:min(72vw,47vh);aspect-ratio:1"><svg style="width:100%;border:7px solid white;border-radius:100%;background:conic-gradient(from '+(-180/n)+'deg,'+arr(n).map(i=>cols[(i-1)%6]+' '+(i-1)*100/n+'% '+i*100/n+'%').join(',')+');box-shadow:0 8px 0 #35206829" viewBox="-100 -100 200 200">'+arr(n).map(i=>'<text text-anchor="middle" font-size="'+size+'" font-weight="900" fill="white" transform="rotate('+(i-1)*360/n+')" y="-81">'+i+'</text>').join('')+'<circle r="18" fill="white"/><circle r="9" fill="#ffba38"/></svg><b style="position:absolute;left:50%;transform:translateX(-50%);top:-28px;font-size:44px;color:#ffba38;text-shadow:0 2px 2px #302155">▼</b></div><div class="paper"><output>?</output><p id="left">Sedia</p></div></div>'
-   actions.firstChild.disabled=false
+   n=read('count');bag=shuffle(arr(n));history=[];angle=0
+   const colors=['#ffda70','#6fdabb','#ff9c87','#90ccff','#b3e784','#d0bcff'],a=Math.PI/n,x=99*Math.sin(a),y=-99*Math.cos(a)
+   wheel.style.transition='none';wheel.style.transform='none'
+   wheel.innerHTML=`<svg viewBox="-100 -100 200 200" aria-hidden="true">${arr(n).map(i=>`<g transform="rotate(${(i-1)*360/n})" fill="${colors[(i-1)%6]}">${n===1?'<circle r="99"/>':`<path d="M0 0 L${-x} ${y} A99 99 0 0 1 ${x} ${y}Z" stroke="#fff9" stroke-width=".45"/>`}<text text-anchor="middle" font-size="${Math.min(20,350/n)}" font-weight="1000" fill="#113836" y="-76">${i}</text></g>`).join('')}</svg>`
+   update()
   }
   commands.spin=()=>{
-   if(!bag.length)commands.reset()
-   const winner=bag.pop(),n=read('count')
-   const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1450
-   const wheel=stage.querySelector('svg')
-   actions.firstChild.disabled=true
+   if(spin.disabled)return
+   if(!bag.length||n!==read('count'))commands.reset()
+   const winner=bag.pop(),ms=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1950
+   spin.disabled=undo.disabled=true
    angle=360*(Math.ceil(angle/360)+4)-(winner-1)*360/n
-   wheel.style.transition='transform '+ms+'ms cubic-bezier(.12,.62,.19,1)'
+   wheel.getBoundingClientRect()
+   wheel.style.transition='transform '+ms+'ms cubic-bezier(.13,.62,.16,1)'
    wheel.style.transform='rotate('+angle+'deg)'
    $('output').textContent='…'
-   timeout=setTimeout(()=>{
-    $('output').textContent=winner
-    $('#left').textContent=bag.length?'Baki '+bag.length+' murid':'Semua telah dipilih'
-    actions.firstChild.disabled=false
-   },ms)
+   timeout=setTimeout(()=>{history.push(winner);update();if(ms)$('output').animate([{transform:'scale(.76)',opacity:.35},{transform:'scale(1.1)',opacity:1},{transform:'scale(1)'}],{duration:340,easing:'ease-out'})},ms)
   }
-  controls.onchange=commands.reset;commands.reset()
+  commands.undo=()=>{if(history.length){bag.push(history.pop());shuffle(bag);angle=360*Math.ceil(angle/360)-((history.at(-1)||1)-1)*360/n;wheel.style.transition='none';wheel.style.transform='rotate('+angle+'deg)';update()}}
+  count.onchange=commands.reset;commands.reset()
  }else if(['groups','score','buzz'].includes(id)){
   const group=id==='groups',buzz=id==='buzz'
-  controls.innerHTML=(group?num('count','Murid',30,2,60):'')+num('teams','Kumpulan',4,2,6)+b('reset',group?'Kocok semula':buzz?'Pusingan baharu':'Kosongkan markah',true)
+  controls.innerHTML=(group?num('count','Murid',30,2,60):'')+num('teams','Kumpulan',4,2,6)+b('reset',group?'Bahagi semula':buzz?'Pusingan baharu':'Kosongkan markah',true)
   let scores=[],locked=false
   commands.reset=()=>{
    const n=group?read('count'):6,k=Math.min(n,read('teams'))
@@ -95,7 +109,7 @@ export function launch(main,id,exit){
     }
     for(const step of [1,-1])commands[i+'s'+step]=()=>{$('#value'+i).textContent=scores[i-1]=Math.max(0,scores[i-1]+step)}
     return '<div class="paper" style="border-top:9px solid '+cols[i-1]+'">'+header+(group?'<strong>'+bag.filter((x,j)=>j%k===i-1).join(' · ')+'</strong>':'<output id="value'+i+'">0</output><div class="row">'+b(i+'s-1','−1',true)+b(i+'s1','+1')+'</div>')+'</div>'
-   }).join('')+'</div>'+(buzz?'<output>Sedia!</output>':'')
+   }).join('')+'</div>'+(buzz?'<output>Bersedia!</output>':'')
   }
   commands.reset();controls.onchange=commands.reset
  }else if(id==='timer'){
@@ -149,9 +163,9 @@ export function launch(main,id,exit){
   commands.create=()=>{
    cards=$('textarea').value.split('\n').map(line=>line.split('|').map(s=>s.trim())).filter(a=>a[0]&&a[1])
    if(!cards.length){$('output').textContent='Masukkan soalan | jawapan.';return}
-   i=0;back=false;controls.style.display='none';actions.innerHTML=b('flip','Balik kad')+b('next','Seterusnya',true)+b('edit','Sunting',true);show()
+   i=0;back=false;controls.style.display='none';actions.innerHTML=b('flip','Balikkan kad')+b('next','Seterusnya',true)+b('edit','Sunting',true);show()
   }
-  commands.flip=()=>{back=!back;show()};commands.next=()=>{i=(i+1)%cards.length;back=false;show()}
+  commands.flip=()=>{back=!back;show();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('output').animate([{transform:'perspective(700px) rotateX(-65deg)',opacity:.4},{transform:'none',opacity:1}],{duration:250})};commands.next=()=>{i=(i+1)%cards.length;back=false;show()}
   commands.edit=()=>{controls.style.display='';actions.innerHTML='';$('output').textContent='';$('#position').textContent=''}
  }else if(id==='traffic'){
   stage.innerHTML='<output class="paper" style="padding:10vh 1vw;color:white"></output>'
@@ -170,14 +184,14 @@ export function launch(main,id,exit){
  }else if(id==='dice'){
   controls.innerHTML=num('count','Bilangan dadu',2,1,3)
   stage.innerHTML='<output style="font-size:clamp(72px,17vw,210px)"></output><h2 id="total"></h2>'
-  actions.innerHTML=b('roll','Baling dadu')
-  commands.roll=()=>{const rolls=arr(read('count')).map(()=>Math.floor(Math.random()*6)+1);$('output').textContent=rolls.map(i=>String.fromCodePoint(9855+i)).join(' ');$('#total').textContent=rolls.join(' + ')+' = '+rolls.reduce((a,x)=>a+x,0)}
+  actions.innerHTML=b('roll',ic('Dices')+' Baling dadu')
+  commands.roll=()=>{const rolls=arr(read('count')).map(()=>Math.floor(Math.random()*6)+1);$('output').innerHTML=rolls.map(i=>'<span class="die" aria-label="'+i+'">'+arr(9).map(j=>'<i class="'+([[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]][i].includes(j)?'pip':'')+'"></i>').join('')+'</span>').join('');$('#total').textContent=rolls.join(' + ')+' = '+rolls.reduce((a,x)=>a+x,0)}
   controls.onchange=commands.roll;commands.roll()
  }else{
   const prompts=id==='think'?['Apakah satu contoh lain dalam kehidupan harian?','Bagaimana kamu tahu jawapan itu betul?','Boleh kamu terangkan dengan lukisan?','Apakah yang berubah jika kita menukar satu syarat?','Terangkan idea ini dalam sepuluh perkataan.','Apakah soalan yang ingin kamu tanya rakan?']:['Lukis angka lapan di udara sambil duduk.','Cari tiga benda berbentuk bulat.','Tepuk dua kali dan jeda. Ulang tiga kali.','Sebut empat warna yang kamu nampak.','Tiru gerakan tangan rakan seperti cermin.','Kira turun dari sepuluh dengan suara perlahan.','Namakan dua bunyi yang kamu dengar.']
   let bag=[]
-  actions.innerHTML=b('more','Seterusnya')
-  commands.more=()=>{if(!bag.length)bag=shuffle([...prompts]);stage.innerHTML='<output class="paper" style="font-size:clamp(2rem,4vw,4rem)">'+e(bag.pop())+'</output>'};commands.more()
+  actions.innerHTML=b('more','Seterusnya '+ic('ArrowRight'))
+  commands.more=()=>{if(!bag.length)bag=shuffle([...prompts]);stage.innerHTML=picture(id,item[1])+'<output class="paper" style="font-size:clamp(2rem,4vw,4rem)">'+e(bag.pop())+'</output>'};commands.more()
  }
  return ()=>{clearInterval(tick);clearTimeout(timeout);document.removeEventListener('keydown',key);sound?.close();main.onclick=null;end()}
 }

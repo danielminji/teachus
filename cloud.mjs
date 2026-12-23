@@ -165,7 +165,7 @@ async function adminApi(u,b){
    vouchers:owner?await all('SELECT * FROM vouchers'):[],
    issues:owner||u.role==='support'?await all('SELECT i.*,u.email FROM issues i JOIN users u ON i.user=u.id ORDER BY i.id DESC'):[],
    log:owner?await all('SELECT * FROM log ORDER BY id DESC LIMIT 500'):[],
-   packs:editorial?await all("SELECT id,revision,status,author,reviewer,at,publishAt,json_extract(body,'$.title') title,json_extract(body,'$.subject') subject,json_extract(body,'$.year') year FROM packs ORDER BY at DESC,id,revision DESC"):[],
+   packs:editorial?await all("SELECT id,revision,status,author,reviewer,at,publishAt,json_extract(body,'$.title') title,json_extract(body,'$.subject') subject,json_extract(body,'$.year') AS year FROM packs ORDER BY at DESC,id,revision DESC"):[],
    stats:await all("SELECT lesson, SUM(type='start') starts, SUM(type='complete') completions,SUM(type='download') downloads,count(distinct user) teachers FROM events GROUP BY lesson ORDER BY starts DESC"),
    repeat:(await one("SELECT count(*) n FROM (SELECT user FROM events WHERE user IS NOT NULL AND type='start' GROUP BY user HAVING count(distinct date(at/1000,'unixepoch','+8 hours'))>1)")).n,
    media:editorial?await all('SELECT id,name,mime,size FROM files'):[],

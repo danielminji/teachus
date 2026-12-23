@@ -296,7 +296,7 @@ export function play(root,pack,onExit=()=>{},onComplete=()=>{},options={}) {
   }catch{}
  }
  function top(){
-   return `<div class="gktop">
+   return `<div class="gktop" style="--done:${100*(current+1)/rounds.length}%">
     ${btn('exit','‹ Keluar','lite')}<strong class="gkname">${esc(pack.title)}</strong>
     <span class="gkprogress">${current+1} / ${rounds.length}</span>
     ${limit?'<span class="gktime">'+remaining+'s</span>':''}
@@ -313,31 +313,31 @@ export function play(root,pack,onExit=()=>{},onComplete=()=>{},options={}) {
       ${answer&&r.why?'<p dir="auto">'+esc(r.why)+'</p>':''}${btn('resume','Kembali','primary')} ${answer?btn('next','Seterusnya'):''}</div>`
    }
    return `<div class="gkcard">
-    <div class="gkflex"><h2>Kawalan cikgu</h2>${btn('resume','Tutup ×','primary')}</div>
+    <div class="gkflex"><h2>Tetapan guru</h2>${btn('resume','Tutup ×','primary')}</div>
     <p>Skrin dikongsi dengan murid. Menukar mod akan menetapkan semula skor.</p>
     <div class="gkflex">${['Individu','Satu kelas','Kumpulan'].map((name,i)=>toggle('mode:'+i,name,mode===['solo','class','team'][i])).join('')}</div>
     ${mode==='team'?'<div class="gkflex">Kumpulan '+number(teams,'teams','kumpulan',2,6)+btn('turn','Tukar giliran')+'</div>':''}
     <div class="gkflex">Skor ${number(score(),'score','skor',0,Infinity)} ${btn('zero','Kosongkan skor')}</div>
     <div class="gkflex">Murid ${number(size,'size','murid',1,60)}${btn('random','Pilih murid')}${pupil?btn('hide','Padam pilihan'):''}</div>
     <div class="gkflex">Masa ${[0,30,60,120].map(n=>toggle('time:'+n,n?n+'s':'Bebas',limit===n)).join('')} ${btn('mute',muted?'Bunyikan':'Senyap')}</div>
-    <div class="gkflex">${btn('shuffle','Kocok pilihan')}${btn('next','Langkau')}${btn('again','Mula semula')}</div>
-    ${won?'':btn('reveal','Papar '+(rounds[current].open?'rubrik':'jawapan')+' pada skrin','accent')}</div>`
+    <div class="gkflex">${btn('shuffle','Susun semula pilihan')}${btn('next','Langkau')}${btn('again','Mula semula')}</div>
+    ${won?'':btn('reveal','Papar '+(rounds[current].open?'panduan penilaian':'jawapan')+' pada skrin','accent')}</div>`
  }
  function render(want=''){
    if(disposed)return
    stopNotes()
    const r=rounds[current]
    if(finished){
-     stage.innerHTML=`<div class="gkcenter"><div class="gkcard"><span class="gkbig">★</span><h2>Sesi selesai!</h2>
+     stage.innerHTML=`<div class="gkcenter"><div class="gkcard"><span class="gkbig">★</span><h2>Sesi selesai!</h2><p>${rounds.length} soalan · ${esc(pack.title)}</p>${mode==='team'&&Math.max(...scores.slice(0,teams))>0?'<h2>Juara · '+teamNames.slice(0,teams).filter((_,i)=>scores[i]===Math.max(...scores.slice(0,teams))).join(' & ')+'</h2>':''}
      <p>${mode==='team'?scores.slice(0,teams).map((s,i)=>teamNames[i]+' · '+s).join(' &nbsp; '):'Skor · '+solo}</p>
-     <strong>Tiket keluar</strong><p dir="auto">${esc(pack.exit?.q)}</p>
+     <strong>Soalan penutup</strong><p dir="auto">${esc(pack.exit?.q)}</p>
      ${btn('again','Main lagi','primary')} ${btn('exit','Keluar')}</div></div>`
    }else if(overlay)stage.innerHTML='<div class="gkcenter">'+menu()+'</div>'
    else stage.innerHTML=`${top()}<div class="gklesson"><h1 dir="auto">${esc(r.q)}</h1>
     <div class="gkboard ${won?'locked':''}" ${won?'inert':''}>${board(state,r,pack)}</div>
     <div class="gkresponse ${tone}" role="status" aria-live="polite" dir="auto">${esc(feedback)}</div></div>
     <div class="gkfoot">${won?btn('next',current===rounds.length-1?'Tamatkan sesi →':'Seterusnya →','primary'):btn('reset','↻ Semula','lite')+btn('undo','↶ Undur','lite','',!undo.length)+btn('hint','Petunjuk','lite')+
-    (r.open?btn('reveal','Papar rubrik')+btn('award','Cikgu luluskan','primary'):btn('check','Semak ✓','primary'))}</div>`
+    (r.open?btn('reveal','Lihat panduan penilaian')+btn('award','Terima jawapan','primary'):btn('check','Semak ✓','primary'))}</div>`
    initPaper()
    if(want){
     const el=[...stage.querySelectorAll('button:not([disabled])')].find(b=>b.dataset.gk===want&&!b.closest('[inert]'))
