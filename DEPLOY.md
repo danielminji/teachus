@@ -1,0 +1,13 @@
+# Teachus • Netlify and Supabase
+
+1. Rotate the exposed database password and revoke the exposed secret key in Supabase. Use the publishable key from Settings > API Keys. No service key required.
+2. Use a fresh Supabase project database. Check whether GitHub integration already applied the two migrations. Otherwise run 202612230001_teachus.sql once, then 202612230002_lessons.sql in SQL Editor. The second script installs 270 drafts. Existing SQLite users, orders and edits stay local. The private gk schema has RLS enabled. Server functions use the privileged connection and enforce permissions. Never expose this schema or connection to browser clients.
+3. In Authentication set Site URL to the exact HTTPS site, enable email confirmation, and set the Reset Password template to include {{ .Token }} as a numeric code. Users confirm registration by email then log in. Password recovery uses that emailed code.
+4. Commit and push the repository including netlify.toml, netlify/functions, cloud.mjs, migrations, package files and public. On Netlify use main, blank base directory, npm run build, public and netlify/functions. Deploy through Git or the CLI, not a public-folder upload.
+5. In Netlify add the values in .env.example at Functions scope. Set DATABASE_URL to the Supabase Connect > Transaction pooler PostgreSQL URI on port 6543, replacing the password placeholder with the rotated URL-encoded password. Keep TLS enabled, omit URI sslmode overrides. Use SUPABASE_PUBLISHABLE_KEY from the same project. GK_ORIGIN must match the actual site origin without trailing slash. Redeploy after changes. Use GK_DEMO=0 for production. Omit BILLPLZ_KEY and BILLPLZ_COLLECTION until merchant setup. Manual payment approval is available. Use a separate test database for GK_DEMO=1. Demo payments grant access and must never share production data.
+6. Register, confirm and log in once. In Supabase SQL Editor promote your own account using the following statement with your actual address. Reload the site and open #admin.
+
+    update gk.users set role='owner' where email='your-address@example.com' returning id,email;
+
+7. Production starts with an empty public catalogue. Edit drafts with standards, source URL and page, submit for separate review, approve and publish. Verify access, school seats, refunds and recovery before accepting payments. Admin refunds update the ledger only.
+8. For local cloud development use npm ci and npm run cloud with a private .env using GK_ORIGIN=http://localhost:8888 and a separate development project. npm start and owner.ps1 are SQLite demo tools only. Existing automated backend tests exercise SQLite. No hosted Supabase or Netlify run was performed.

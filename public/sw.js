@@ -1,4 +1,4 @@
-const key='giliran-kita-v1'
+const key='giliran-kita-v2'
 const assets=['/','/index.html','/site.css','/admin.css','/player.css','/app.js','/store.js','/player.js','/admin.js','/tools.js','/icons.js','/ui.js','/logo.svg','/nunito.woff2','/rara.svg']
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(assets)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))

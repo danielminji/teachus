@@ -205,9 +205,9 @@ async function submit(form){
  const v=new FormData(form),b=Object.fromEntries(v)
  switch(form.id){
  case 'filters':return
- case 'register':case 'login':await api(form.id,b);await sync();go(sessionStorage.after|| (S.user.role==='teacher'?'library':'admin'));delete sessionStorage.after;break
- case 'forgot':{const r=await api('forgot',b);if(r.token){sessionStorage.token=r.token;go('reset')}else toast('Hubungi pentadbir untuk bantuan tetapan semula.');break}
- case 'reset':await api('reset',b);delete sessionStorage.token;go('login');toast('Kata laluan dikemas kini.');break
+ case 'register':case 'login':if((await api(form.id,b)).confirm){go('login');toast('Sahkan e-mel anda sebelum log masuk.');break}await sync();go(sessionStorage.after|| (S.user.role==='teacher'?'library':'admin'));delete sessionStorage.after;break
+ case 'forgot':{const r=await api('forgot',b);if(r.cloud){sessionStorage.recoveryEmail=b.email;go('reset');toast('Semak kod dalam e-mel.');break}if(r.token){sessionStorage.token=r.token;go('reset')}else toast('Hubungi pentadbir untuk bantuan tetapan semula.');break}
+ case 'reset':await api('reset',{...b,email:sessionStorage.recoveryEmail});delete sessionStorage.recoveryEmail;delete sessionStorage.token;go('login');toast('Kata laluan dikemas kini.');break
  case 'checkout':{const r=await api('order',{...b,plan:id});await sync();go('order/'+r.order.id);break}
  case 'seat':await api('seat',{id:+id,email:b.email});await refresh();break
  case 'support':if(!need())return;await api('report',{message:b.message,lesson:id});form.reset();toast('Laporan dihantar.');break
